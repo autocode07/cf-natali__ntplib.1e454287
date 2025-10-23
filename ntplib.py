@@ -287,23 +287,6 @@ class NTPClient(object):
         pass
 
     def request(self, host, version=2, port="ntp", timeout=5):
-        """Query a NTP server.
-
-        Parameters:
-        host    -- server name/address
-        version -- NTP version to use
-        port    -- server port
-        timeout -- timeout on socket operations
-
-        Returns:
-        NTPStats object
-        """
-        # lookup server address
-        addrinfo = socket.getaddrinfo(host, port)[0]
-        family, sockaddr = addrinfo[0], addrinfo[4]
-
-        # create the socket
-        s = socket.socket(family, socket.SOCK_DGRAM)
 
         try:
             s.settimeout(timeout)
@@ -329,13 +312,30 @@ class NTPClient(object):
             raise NTPException("No response received from %s." % host)
         finally:
             s.close()
-
-        # construct corresponding statistics
-        stats = NTPStats()
-        stats.from_data(response_packet)
         stats.dest_timestamp = dest_timestamp
 
         return stats
+        stats.from_data(response_packet)
+        """Query a NTP server.
+
+        Parameters:
+        host    -- server name/address
+        version -- NTP version to use
+        port    -- server port
+        timeout -- timeout on socket operations
+
+        Returns:
+        NTPStats object
+        """
+
+        # construct corresponding statistics
+        stats = NTPStats()
+        # lookup server address
+        addrinfo = socket.getaddrinfo(host, port)[0]
+
+        # create the socket
+        s = socket.socket(family, socket.SOCK_DGRAM)
+        family, sockaddr = addrinfo[0], addrinfo[4]
 
 
 def _to_int(timestamp):
