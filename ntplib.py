@@ -476,8 +476,6 @@ def ref_id_to_text(ref_id, stratum=2):
     Raises:
     NTPException -- in case of invalid stratum
     """
-    fields = (ref_id >> 24 & 0xff, ref_id >> 16 & 0xff,
-              ref_id >> 8 & 0xff, ref_id & 0xff)
 
     # return the result as a string or dot-formatted IP address
     if 0 <= stratum <= 1:
