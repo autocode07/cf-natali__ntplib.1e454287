@@ -298,12 +298,7 @@ class NTPClient(object):
         Returns:
         NTPStats object
         """
-        # lookup server address
-        addrinfo = socket.getaddrinfo(host, port)[0]
         family, sockaddr = addrinfo[0], addrinfo[4]
-
-        # create the socket
-        s = socket.socket(family, socket.SOCK_DGRAM)
 
         try:
             s.settimeout(timeout)
@@ -317,9 +312,6 @@ class NTPClient(object):
 
             # send the request
             s.sendto(query_packet.to_data(), sockaddr)
-
-            # wait for the response - check the source address
-            src_addr = None,
             while src_addr[0] != sockaddr[0]:
                 response_packet, src_addr = s.recvfrom(256)
 
