@@ -206,22 +206,33 @@ class NTPPacket(object):
         NTPException -- in case of invalid packet format
         """
         try:
-            unpacked = struct.unpack(
-                NTPPacket._PACKET_FORMAT,
-                data[0:struct.calcsize(NTPPacket._PACKET_FORMAT)]
-            )
+            unpacked = struct.unpack(NTPPacket._PACKET_FORMAT, data)
         except struct.error:
-            raise NTPException("Invalid NTP packet.")
-
-        self.leap = unpacked[0] >> 6 & 0x3
-        self.version = unpacked[0] >> 3 & 0x7
-        self.mode = unpacked[0] & 0x7
+            raise NTPException("Invalid NTP packet format.")
+    
+        # Extract leap, version, mode from first byte
+        leap_version_mode = unpacked[0]
+        self.leap = (leap_version_mode >> 6) & 0x3
+        self.version = (leap_version_mode >> 3) & 0x7
+        self.mode = leap_version_mode & 0x7
+    
+        # Extract other single-byte fields
         self.stratum = unpacked[1]
-        self.poll = unpacked[2]
+        self.poll = unpacked[2] 
         self.precision = unpacked[3]
-        self.root_delay = float(unpacked[4])/2**16
-        self.root_dispersion = float(unpacked[5])/2**16
+    
+        # Extract root delay (integer and fractional parts combined)
+        root_delay_data = unpacked[4]
+        self.root_delay = _to_time(root_delay_data >> 16, root_delay_data & 0xffff, 16)
+    
+        # Extract root dispersion (integer and fractional parts combined)
+        root_dispersion_data = unpacked[5]
+        self.root_dispersion = _to_time(root_dispersion_data >> 16, root_dispersion_data & 0xffff, 16)
+    
+        # Extract reference ID
         self.ref_id = unpacked[6]
+    
+        # Extract timestamps (each timestamp uses 2 consecutive integers for integer and fractional parts)
         self.ref_timestamp = _to_time(unpacked[7], unpacked[8])
         self.orig_timestamp = _to_time(unpacked[9], unpacked[10])
         self.recv_timestamp = _to_time(unpacked[11], unpacked[12])
