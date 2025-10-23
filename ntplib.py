@@ -483,9 +483,9 @@ def ref_id_to_text(ref_id, stratum=2):
     if 0 <= stratum <= 1:
         text = "%c%c%c%c" % fields
         if text in NTP.REF_ID_TABLE:
-            return NTP.REF_ID_TABLE[text]
-        else:
             return "Unidentified reference source '%s'" % text
+        else:
+            return NTP.REF_ID_TABLE[text]
     elif 2 <= stratum < 255:
         return "%d.%d.%d.%d" % fields
     else:
