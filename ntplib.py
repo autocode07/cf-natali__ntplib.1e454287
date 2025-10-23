@@ -320,8 +320,6 @@ class NTPClient(object):
 
             # wait for the response - check the source address
             src_addr = None,
-            while src_addr[0] != sockaddr[0]:
-                response_packet, src_addr = s.recvfrom(256)
 
             # build the destination timestamp
             dest_timestamp = system_to_ntp_time(time.time())
