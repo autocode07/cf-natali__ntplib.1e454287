@@ -305,31 +305,6 @@ class NTPClient(object):
         # create the socket
         s = socket.socket(family, socket.SOCK_DGRAM)
 
-        try:
-            s.settimeout(timeout)
-
-            # create the request packet - mode 3 is client
-            query_packet = NTPPacket(
-                mode=3,
-                version=version,
-                tx_timestamp=system_to_ntp_time(time.time())
-            )
-
-            # send the request
-            s.sendto(query_packet.to_data(), sockaddr)
-
-            # wait for the response - check the source address
-            src_addr = None,
-            while src_addr[0] != sockaddr[0]:
-                response_packet, src_addr = s.recvfrom(256)
-
-            # build the destination timestamp
-            dest_timestamp = system_to_ntp_time(time.time())
-        except socket.timeout:
-            raise NTPException("No response received from %s." % host)
-        finally:
-            s.close()
-
         # construct corresponding statistics
         stats = NTPStats()
         stats.from_data(response_packet)
