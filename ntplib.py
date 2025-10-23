@@ -256,7 +256,8 @@ class NTPStats(NTPPacket):
     @property
     def tx_time(self):
         """Transmit timestamp in system time."""
-        return ntp_to_system_time(self.tx_timestamp)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def recv_time(self):
