@@ -190,7 +190,8 @@ class NTPPacket(object):
                 _to_int(self.recv_timestamp),
                 _to_frac(self.recv_timestamp),
                 _to_int(self.tx_timestamp),
-                _to_frac(self.tx_timestamp))
+                _to_frac(self.tx_timestamp)
+            )
         except struct.error:
             raise NTPException("Invalid NTP packet fields.")
         return packed
