@@ -417,10 +417,6 @@ def leap_to_text(leap):
     Raises:
     NTPException -- in case of invalid leap indicator
     """
-    if leap in NTP.LEAP_TABLE:
-        return NTP.LEAP_TABLE[leap]
-    else:
-        raise NTPException("Invalid leap indicator.")
 
 
 def mode_to_text(mode):
