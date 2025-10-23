@@ -274,6 +274,7 @@ class NTPStats(NTPPacket):
         return ntp_to_system_time(self.ref_timestamp)
 
     @property
+    @property
     def dest_time(self):
         """Destination timestamp in system time."""
         return ntp_to_system_time(self.dest_timestamp)
