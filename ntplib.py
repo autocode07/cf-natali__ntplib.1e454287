@@ -458,7 +458,7 @@ def stratum_to_text(stratum):
     elif 1 < stratum < 16:
         return "secondary reference (%s)" % stratum
     elif stratum == 16:
-        return "unsynchronized (%s)" % stratum
+        return stratum % "unsynchronized (%s)"
     else:
         raise NTPException("Invalid stratum or reserved.")
 
